@@ -1,0 +1,105 @@
+/* Swarnim Inotecs — Global Design Tokens
+ * Single source of truth for palette, fluid typography, spacing, surfaces, radii, and motion.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Primary Backgrounds ───────────────────────────────── */
+  --color-bg-deep-space: #070b12;
+  --color-bg-dark-navy: #0b1421;
+  --color-bg-tech-blue: #102333;
+
+  /* ── Brand Accents ─────────────────────────────────────── */
+  --color-accent-cyan: #7ad8f3;
+  --color-accent-cyan-hover: #9be3f7;
+  --color-accent-cyan-muted: rgba(122, 216, 243, 0.14);
+  --color-accent-cyan-border: rgba(122, 216, 243, 0.36);
+
+  --color-accent-gold: #d4af67;
+  --color-accent-gold-hover: #e1c180;
+  --color-accent-gold-muted: rgba(212, 175, 103, 0.14);
+  --color-accent-gold-border: rgba(212, 175, 103, 0.36);
+
+  --color-accent-amber: #f4cf93;
+  --color-accent-amber-muted: rgba(244, 207, 147, 0.14);
+  --color-accent-amber-border: rgba(244, 207, 147, 0.36);
+
+  /* ── Typography Colors ─────────────────────────────────── */
+  --color-text-primary: #f5f7fa;
+  --color-text-secondary: #a9b7c9;
+  --color-text-muted: #8294a8;
+  --color-text-inverse: #070b12;
+
+  /* ── Borders & Surfaces ────────────────────────────────── */
+  --color-surface-elevated: #101c2a;
+  --color-surface-hover: #172b3d;
+  --color-surface-glass: rgba(11, 20, 33, 0.78);
+  --color-border-subtle: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+
+  /* ── Font Families ─────────────────────────────────────── */
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Fluid Typography Scale (clamp) ────────────────────── */
+  --text-hero: clamp(2.5rem, 1.85rem + 2.6vw, 4.75rem);      /* 40px -> 76px (60-76px desktop) */
+  --text-page: clamp(2.125rem, 1.65rem + 2vw, 4rem);         /* 34px -> 64px (48-64px desktop) */
+  --text-section: clamp(1.875rem, 1.5rem + 1.55vw, 3.25rem); /* 30px -> 52px (40-56px desktop) */
+  --text-subheading: clamp(1.25rem, 1.1rem + 0.65vw, 1.875rem); /* 20px -> 30px (24-32px desktop) */
+  --text-card-title: clamp(1.125rem, 1.05rem + 0.35vw, 1.5rem); /* 18px -> 24px (20-24px desktop) */
+  --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.125rem);      /* 16px -> 18px */
+  --text-nav: clamp(0.875rem, 0.85rem + 0.08vw, 0.95rem);    /* 14px -> ~15.2px */
+  --text-label: clamp(0.75rem, 0.73rem + 0.08vw, 0.875rem);  /* 12px -> 14px */
+
+  /* ── Line Heights ──────────────────────────────────────── */
+  --leading-tight: 1.08;
+  --leading-snug: 1.18;
+  --leading-heading: 1.24;
+  --leading-body: 1.62;
+
+  /* ── Letter Spacing ────────────────────────────────────── */
+  --tracking-tight: -0.028em;
+  --tracking-heading: -0.018em;
+  --tracking-body: 0.006em;
+  --tracking-wide: 0.06em;
+
+  /* ── 8px-Based Spacing Scale ───────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* ── Layout Tokens ─────────────────────────────────────── */
+  --container-max: 1360px;
+  --container-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --header-height: 78px;
+
+  /* ── Border Radius Scale (restrained, refined) ─────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* ── Shadows & Atmospheric Depth ───────────────────────── */
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.68);
+  --shadow-modal: 0 28px 80px -20px rgba(0, 0, 0, 0.85);
+  --shadow-focus-cyan: 0 0 0 2px var(--color-bg-deep-space), 0 0 0 4px var(--color-accent-cyan);
+
+  /* ── Motion Tokens ─────────────────────────────────────── */
+  --duration-micro: 180ms;
+  --duration-component: 320ms;
+  --duration-reveal: 560ms;
+  --duration-scene: 960ms;
+
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}

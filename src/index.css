@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme inline {
+  --color-deep-space: var(--color-bg-deep-space);
+  --color-dark-navy: var(--color-bg-dark-navy);
+  --color-tech-blue: var(--color-bg-tech-blue);
+
+  --color-electric-cyan: var(--color-accent-cyan);
+  --color-metallic-gold: var(--color-accent-gold);
+  --color-aerospace-amber: var(--color-accent-amber);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border-subtle: var(--color-border-subtle);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-deep-space);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg-deep-space);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: var(--tracking-body);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-cyan);
+  }
+}
+
+/* Fluid Typography Helpers */
+.type-hero {
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.type-page {
+  font-size: var(--text-page);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.type-section {
+  font-size: var(--text-section);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.type-subheading {
+  font-size: var(--text-subheading);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.012em;
+}
+
+.type-card-title {
+  font-size: var(--text-card-title);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.type-nav {
+  font-size: var(--text-nav);
+  line-height: 1.25;
+}
+
+.type-label {
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+/* Subtle loading shimmer for Skeleton primitive */
+@keyframes swarnim-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-elevated);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(122, 216, 243, 0.08),
+    transparent
+  );
+  animation: swarnim-shimmer 1.8s var(--ease-standard) infinite;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
